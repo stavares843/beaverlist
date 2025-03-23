@@ -19,16 +19,7 @@ Built with SwiftUI, *Beaverlist* is a tool for performing data input manual test
 
 - `git clone git@github.com:stavares843/beaverlist.git`
 - `cd beaverlist`
-- In Xcode, go to `Signing and Capabilities` and add yourself in the team field
-- Change the bundle identifier to something else
-
-<p align="center">
-  <img src="https://user-images.githubusercontent.com/29093946/226729839-926b4665-2adf-47ea-884a-5c242c57e155.png"/>
-</p>
-
-
-- In your iPhone, go to `General` > `Device Management` and trust in your own team, added in the previous step
-- Compile
+- compile
 - Ready to use, now you can copy and paste various data inputs in other iOS apps for testing purposes :hammer:
 
 ## Usage
