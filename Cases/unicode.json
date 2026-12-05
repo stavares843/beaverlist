@@ -56,8 +56,8 @@
   {
     "group": "scripts",
     "title": "Khmer",
-    "text": "ជំរាបសួរ",
-    "expect": "Subscript consonants and vowel signs render in place, no dotted circles."
+    "text": "ជំរាបសួរ ខ្មែរ",
+    "expect": "Vowel signs render in place and ខ្មែរ shows the subscript consonant under ខ, with no dotted circles."
   },
   {
     "group": "scripts",
@@ -117,7 +117,7 @@
     "group": "rtl",
     "title": "RTL with numbers and Latin",
     "text": "שלום 123 world!",
-    "expect": "The Hebrew word is on the right, then 123, then world! on the left, and the ! stays at the end of world. Use dir=\"auto\" on user text so the first strong character sets the direction."
+    "expect": "With dir=\"auto\" the paragraph is right to left because it starts with Hebrew: שלום sits on the right, then 123, and the trailing ! jumps to the far left of world (it takes the paragraph's direction). That is correct bidi behaviour; to keep the ! with world, wrap the Latin part in <bdi> or add a left-to-right mark (U+200E) after the !."
   },
   {
     "group": "rtl",
@@ -158,7 +158,7 @@
   {
     "group": "length",
     "title": "Combining accents (normalization)",
-    "text": "é / é",
+    "text": "é / é",
     "expect": "They look the same, but the first is one code point (U+00E9) and the second is e plus U+0301. Search, compare and unique checks should normalize to NFC first, or the two won't match."
   },
   {

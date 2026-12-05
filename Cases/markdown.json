@@ -99,7 +99,7 @@
     "group": "xss",
     "title": "javascript: link, obfuscated",
     "code": "[Upper case](JaVaScRiPt:alert(1))\n[Entity colon](javascript&#58;alert(1))\n[Leading space]( javascript:alert(1))\n[Entity tab](java&#9;script:alert(1))",
-    "expect": "None of the four becomes a working javascript: link. Markdown decodes the entities and browsers ignore tabs in URLs, so filters that only match lower-case \"javascript:\" miss these."
+    "expect": "None of the four becomes a working javascript: link. Markdown decodes entities in link destinations, so filters that only match lower-case \"javascript:\" miss the first three; for the tab, renderers that don't percent-encode it rely on browsers ignoring tabs in URLs."
   },
   {
     "group": "xss",
@@ -153,7 +153,7 @@
     "group": "xss",
     "title": "KaTeX \\href",
     "code": "$\\href{javascript:alert(1)}{click me}$",
-    "expect": "\"click me\" is plain text. KaTeX only renders \\href when trust is on, and it should stay off for untrusted input."
+    "expect": "No link. With trust off (the default), KaTeX shows \\href as an unsupported command in its error colour and drops the link. Keep trust off for untrusted input."
   },
   {
     "group": "exfil",
