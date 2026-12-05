@@ -3,3 +3,6 @@ xcuserdata/
 DerivedData/
 build/
 *.xcuserstate
+
+# The global gitignore on some machines skips Info.plist; the keyboard needs its own
+!Keyboard/Info.plist
