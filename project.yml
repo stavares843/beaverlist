@@ -1,0 +1,85 @@
+# Generate Beaverlist.xcodeproj with `xcodegen` (brew install xcodegen).
+name: Beaverlist
+options:
+  bundleIdPrefix: app.beaverlist
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: 3QGP7XKCJA
+    MARKETING_VERSION: "2.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Beaverlist:
+    type: application
+    platform: iOS
+    sources:
+      - beaverlist
+      - Shared
+      - Colors.swift
+      - Icons.xcassets
+      - path: Cases
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.beaverlist
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Beaverlist
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1,2"
+    dependencies:
+      - target: BeaverlistKeyboard
+        embed: true
+  BeaverlistKeyboard:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Keyboard
+      - Shared
+      - path: Cases
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.beaverlist.keyboard
+        INFOPLIST_FILE: Keyboard/Info.plist
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+  BeaverlistTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [beaverlistTests]
+    dependencies:
+      - target: Beaverlist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.beaverlist.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Beaverlist.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Beaverlist"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+  BeaverlistUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [beaverlistUITests]
+    dependencies:
+      - target: Beaverlist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.beaverlist.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Beaverlist
+schemes:
+  Beaverlist:
+    build:
+      targets:
+        Beaverlist: all
+        BeaverlistKeyboard: all
+    test:
+      targets:
+        - BeaverlistTests
+        - BeaverlistUITests
