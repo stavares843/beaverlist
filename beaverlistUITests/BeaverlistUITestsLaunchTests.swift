@@ -1,22 +1,9 @@
 import XCTest
 
-class BeaverlistUITestsLaunchTests: XCTestCase {
-
-  override class var runsForEachTargetApplicationUIConfiguration: Bool {
-    true
-  }
-
-  override func setUpWithError() throws {
-    continueAfterFailure = false
-  }
-
-  func testLaunch() throws {
+final class BeaverlistUITestsLaunchTests: XCTestCase {
+  func testLaunch() {
     let app = XCUIApplication()
     app.launch()
-
-    let attachment = XCTAttachment(screenshot: app.screenshot())
-    attachment.name = "Launch Screen"
-    attachment.lifetime = .keepAlways
-    add(attachment)
+    XCTAssertTrue(app.navigationBars["Beaverlist"].waitForExistence(timeout: 5))
   }
 }
