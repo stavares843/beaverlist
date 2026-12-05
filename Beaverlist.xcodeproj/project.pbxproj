@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		0C8AC3E4763F4FA6DF924475 /* beaverlistTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8AF77BD207688D945F5FE9D /* beaverlistTests.swift */; };
 		101E2E14BB2B0F0FBB79505B /* TestCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0097D637CDC6F230BA0260E /* TestCase.swift */; };
+		1C334C4D1CFBA450B11BD7A1 /* BeaverlistInputTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EB54534B79EA842C41E149F /* BeaverlistInputTests.swift */; };
 		44338B8234279580044C8F3B /* BeaverlistUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC05CB98654AD96617C4D6E5 /* BeaverlistUITestsLaunchTests.swift */; };
 		45BC2F6300C8EF90E6640F23 /* KeyboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70738D4D3D682A0BA73709A5 /* KeyboardViewController.swift */; };
 		5A7C1FC0C53038185200BEE4 /* TestCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0097D637CDC6F230BA0260E /* TestCase.swift */; };
@@ -66,6 +67,7 @@
 		001C8C3490F1E7A4F883652C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		26F3F0DF13EE62AE3C8ECFB1 /* Colors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Colors.swift; sourceTree = "<group>"; };
 		39B37E91AB661B85D9422C55 /* Cases */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Cases; sourceTree = SOURCE_ROOT; };
+		3EB54534B79EA842C41E149F /* BeaverlistInputTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeaverlistInputTests.swift; sourceTree = "<group>"; };
 		400368DF523F3BEB57EA7DB6 /* BeaverlistKeyboard.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = BeaverlistKeyboard.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		41B71EC6D2110ED4C1B2F1B4 /* Beaverlist.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Beaverlist.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		4DDF60DCDAE72C91C5D6F017 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -94,6 +96,7 @@
 		5290F9A762CF7D9BEF69BB88 /* beaverlistUITests */ = {
 			isa = PBXGroup;
 			children = (
+				3EB54534B79EA842C41E149F /* BeaverlistInputTests.swift */,
 				FD3BFBCFDABE3CCA8D0EBB61 /* BeaverlistUITests.swift */,
 				EC05CB98654AD96617C4D6E5 /* BeaverlistUITestsLaunchTests.swift */,
 			);
@@ -310,6 +313,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1C334C4D1CFBA450B11BD7A1 /* BeaverlistInputTests.swift in Sources */,
 				CC3D5D06F51513DD0B7824B6 /* BeaverlistUITests.swift in Sources */,
 				44338B8234279580044C8F3B /* BeaverlistUITestsLaunchTests.swift in Sources */,
 			);
