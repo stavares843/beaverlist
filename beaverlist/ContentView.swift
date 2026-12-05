@@ -1,195 +1,163 @@
 import SwiftUI
+import UIKit
 
 struct ContentView: View {
-  @State public var searchText = ""
-  @State public var selectedGradient = Color.mysticTwilight
-  @State public var isTapped: Bool = false
-  @State public var showToast = false
+  let cases: [TestCase]
+  @State private var query = ""
+  @State private var group: String?
+  @State private var copied: TestCase?
+  @AppStorage("theme") private var themeName = Theme.mysticTwilight.rawValue
 
-  let userInputs: [String]
-
-  init() {
-    guard let url = Bundle.main.url(forResource: "user_inputs", withExtension: "txt"),
-      let data = try? String(contentsOf: url)
-    else {
-      print("Failed to load user inputs from txt file.")
-      self.userInputs = []
-      return
-    }
-
-    do {
-      let regex = try NSRegularExpression(pattern: #"user_input_\d+ = "(.*?)""#)
-      self.userInputs = regex.matches(in: data, range: NSRange(data.startIndex..., in: data)).map {
-        String(data[Range($0.range(at: 1), in: data)!])
-      }
-    } catch {
-      print("Failed to create regular expression with error: \(error.localizedDescription)")
-      self.userInputs = []
-    }
+  init(cases: [TestCase] = CaseLibrary.load()) {
+    self.cases = cases
   }
 
-  var filteredUserInputs: [String] {
-    if searchText.isEmpty {
-      return userInputs
-    } else {
-      return userInputs.filter { $0.localizedCaseInsensitiveContains(searchText) }
-    }
-  }
+  private var theme: Theme { Theme(rawValue: themeName) ?? .mysticTwilight }
+  private var results: [TestCase] { CaseLibrary.filter(cases, query: query, group: group) }
 
   var body: some View {
-    VStack {
-      HStack {
-        Text("User Inputs")
-          .font(.title)
-          .fontWeight(.bold)
-          .padding()
-        Spacer()
-
+    NavigationStack {
+      List {
+        Section {
+          GroupPicker(groups: CaseLibrary.groups(in: cases), selection: $group, tint: theme.accent)
+            .listRowInsets(EdgeInsets())
+            .listRowBackground(Color.clear)
+        }
+        ForEach(CaseLibrary.groups(in: results), id: \.self) { name in
+          Section(name) {
+            ForEach(results.filter { $0.group == name }) { item in
+              CaseRow(item: item, theme: theme) { copy(item) }
+            }
+          }
+        }
+      }
+      .listStyle(.insetGrouped)
+      .overlay {
+        if results.isEmpty {
+          ContentUnavailableLabel(query: query)
+        }
+      }
+      .searchable(text: $query, prompt: "Search \(cases.count) inputs")
+      .navigationTitle("Beaverlist")
+      .toolbar {
         Menu {
-          Button(action: {
-            selectedGradient = Color.blueberryBlush
-          }) {
-            Text("Blueberry Blush")
-            Image("blueberry_blush")
-          }
-          Button(action: {
-            selectedGradient = Color.slateMist
-          }) {
-            Text("Slate Mist")
-            Image("slate_mist")
-          }
-          Button(action: {
-            selectedGradient = Color.mysticTwilight
-          }) {
-            Text("Mystic Twilight")
-            Image("mystic_twilight")
-          }
-          Button(action: {
-            selectedGradient = Color.sunsetBlaze
-          }) {
-            Text("Sunset Blaze")
-            Image("sunset_blaze")
+          ForEach(Theme.allCases) { option in
+            Button {
+              themeName = option.rawValue
+            } label: {
+              Label(option.name, systemImage: option == theme ? "checkmark" : "circle.fill")
+            }
           }
         } label: {
-          Image("themes")
-            .resizable()
-            .frame(width: 40, height: 40)
-            .font(.system(size: 15))
+          Image(systemName: "paintpalette")
         }
-        .padding(.trailing, 16)
+        .accessibilityLabel("Theme")
       }
-
-      SearchBar(text: $searchText, placeholder: "Search")
-        .padding(.horizontal, 16)
-
-      if filteredUserInputs.isEmpty {
-        Text("No results found for '\(searchText)' 🦫")
-          .padding()
-      } else {
-        ScrollView {
-          LazyVStack(alignment: .center, spacing: 1) {
-            ForEach(filteredUserInputs, id: \.self) { input in
-              HStack {
-                Spacer()
-                Text(input)
-                  .frame(maxWidth: .infinity, alignment: .leading)
-                  .padding(.vertical, 10)
-                  .padding(.horizontal, 5)
-                  .foregroundColor(.white)
-                  .background(selectedGradient)
-                  .cornerRadius(10)
-                  .onTapGesture {
-                    let fullString = input
-                    var textToCopy = ""
-
-                    if let startRange = fullString.range(of: ">>"),
-                      let endRange = fullString.range(
-                        of: "<<", range: startRange.upperBound..<fullString.endIndex) {
-                      textToCopy = String(fullString[startRange.upperBound..<endRange.lowerBound])
-                    } else if let range = fullString.range(of: ":") {
-                      textToCopy = String(fullString[range.upperBound...])
-                    }
-
-                    // Copy text to clipboard
-                    UIPasteboard.general.string = textToCopy.trimmingCharacters(
-                      in: .whitespacesAndNewlines)
-                    print("Copied to clipboard: \(textToCopy)")
-
-                    showToast = true
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-                      showToast = false
-                    }
-                  }
-              }
-              Spacer()
-            }
-            .padding(.trailing, 10)
-          }
+      .safeAreaInset(edge: .bottom) {
+        if let copied {
+          Text("Copied: \(copied.title)")
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(.white)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
+            .background(theme.gradient, in: Capsule())
+            .padding(.bottom, 8)
+            .transition(.move(edge: .bottom).combined(with: .opacity))
+            .accessibilityIdentifier("toast")
         }
-
       }
-      Spacer()
+      .animation(.easeInOut(duration: 0.25), value: copied)
+    }
+    .tint(theme.accent)
+  }
 
-      if showToast {  // show the toast if `showToast` is true
-        Text("Copied to clipboard")
-          .foregroundColor(.white)
-          .padding(.horizontal, 16)
-          .padding(.vertical, 8)
-          .background(selectedGradient)
-          .clipShape(RoundedRectangle(cornerRadius: 10))
-          .transition(.opacity)
-          .animation(.easeInOut(duration: 0.3))
-      }
+  private func copy(_ item: TestCase) {
+    // The exact value, untrimmed: leading spaces, tabs and invisible characters are the point
+    UIPasteboard.general.string = item.value
+    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+    copied = item
+    DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+      if copied == item { copied = nil }
     }
   }
 }
 
-struct SearchBar: UIViewRepresentable {
-  @Binding var text: String
-  let placeholder: String
+struct CaseRow: View {
+  let item: TestCase
+  let theme: Theme
+  let onCopy: () -> Void
 
-  class Coordinator: NSObject, UISearchBarDelegate {
-    @Binding var text: String
-
-    init(text: Binding<String>) {
-      _text = text
+  var body: some View {
+    Button(action: onCopy) {
+      VStack(alignment: .leading, spacing: 6) {
+        Text(item.title)
+          .font(.subheadline.weight(.semibold))
+          .foregroundStyle(.primary)
+        Text(CaseLibrary.visible(item.value))
+          .font(.system(.callout, design: .monospaced))
+          .foregroundStyle(.white)
+          .lineLimit(4)
+          .frame(maxWidth: .infinity, alignment: .leading)
+          .padding(.horizontal, 10)
+          .padding(.vertical, 8)
+          .background(theme.gradient, in: RoundedRectangle(cornerRadius: 10))
+        if let expect = item.expect {
+          Text(expect)
+            .font(.caption)
+            .foregroundStyle(.secondary)
+        }
+      }
+      .padding(.vertical, 4)
     }
+    .accessibilityHint("Copies the input")
+  }
+}
 
-    func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
-      text = searchText
+struct GroupPicker: View {
+  let groups: [String]
+  @Binding var selection: String?
+  let tint: Color
 
-      // Show cancel button when user starts searching
-      searchBar.showsCancelButton = true
-    }
-
-    func searchBarCancelButtonClicked(_ searchBar: UISearchBar) {
-      searchBar.showsCancelButton = false
-      searchBar.resignFirstResponder()
-      text = ""
-    }
-
-    func searchBarTextDidBeginEditing(_ searchBar: UISearchBar) {
-      searchBar.showsCancelButton = true
-    }
-
-    func searchBarTextDidEndEditing(_ searchBar: UISearchBar) {
-      searchBar.showsCancelButton = false
+  var body: some View {
+    ScrollView(.horizontal, showsIndicators: false) {
+      HStack(spacing: 8) {
+        chip("All", selected: selection == nil) { selection = nil }
+        ForEach(groups, id: \.self) { name in
+          chip(name, selected: selection == name) { selection = name }
+        }
+      }
+      .padding(.horizontal, 16)
+      .padding(.vertical, 4)
     }
   }
 
-  func makeCoordinator() -> Coordinator {
-    return Coordinator(text: $text)
+  private func chip(_ title: String, selected: Bool, action: @escaping () -> Void) -> some View {
+    Button(action: action) {
+      Text(title)
+        .font(.footnote.weight(.medium))
+        .padding(.horizontal, 12)
+        .padding(.vertical, 7)
+        .foregroundStyle(selected ? Color.white : Color.primary)
+        .background(selected ? tint : Color(.secondarySystemGroupedBackground), in: Capsule())
+    }
+    .buttonStyle(.plain)
   }
+}
 
-  func makeUIView(context: UIViewRepresentableContext<SearchBar>) -> UISearchBar {
-    let searchBar = UISearchBar(frame: CGRect(x: 0, y: 0, width: 100, height: 44))
-    searchBar.delegate = context.coordinator
-    searchBar.placeholder = placeholder
-    searchBar.showsCancelButton = false  // Hide cancel button initially
-    return searchBar
+struct ContentUnavailableLabel: View {
+  let query: String
+  var body: some View {
+    VStack(spacing: 8) {
+      Text("🦫").font(.system(size: 44))
+      Text(query.isEmpty ? "No inputs" : "No inputs match “\(query)”")
+        .font(.headline)
+      Text("Try another word, or pick All.")
+        .font(.subheadline)
+        .foregroundStyle(.secondary)
+    }
   }
+}
 
-  func updateUIView(_ uiView: UISearchBar, context: UIViewRepresentableContext<SearchBar>) {
-    uiView.text = text
-  }
+#Preview {
+  ContentView()
 }
