@@ -14,7 +14,7 @@ final class BeaverlistUITests: XCTestCase {
     XCTAssertTrue(search.waitForExistence(timeout: 5))
     search.tap()
     search.typeText("Japanese")
-    XCTAssertTrue(app.buttons.containing(NSPredicate(format: "label CONTAINS 'Japanese'")).firstMatch.waitForExistence(timeout: 5))
+    XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Japanese")).firstMatch.waitForExistence(timeout: 5))
   }
 
   func testSearchWithNoResults() {
@@ -26,9 +26,9 @@ final class BeaverlistUITests: XCTestCase {
   }
 
   func testTappingAnInputShowsTheToast() {
-    let row = app.buttons.containing(NSPredicate(format: "label CONTAINS 'Trademark symbol'")).firstMatch
+    let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Trademark symbol")).firstMatch
     XCTAssertTrue(row.waitForExistence(timeout: 5))
     row.tap()
-    XCTAssertTrue(app.staticTexts["toast"].waitForExistence(timeout: 3))
+    XCTAssertTrue(app.descendants(matching: .any)["toast"].waitForExistence(timeout: 3))
   }
 }

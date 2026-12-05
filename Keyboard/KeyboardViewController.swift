@@ -6,11 +6,19 @@ import UIKit
 final class KeyboardViewController: UIInputViewController {
   private var host: UIHostingController<KeyboardView>?
 
+  private let globe = GlobeState()
+
+  override func viewWillLayoutSubviews() {
+    super.viewWillLayoutSubviews()
+    // Only reliable once the view is in the hierarchy (Apple's keyboard template reads it here)
+    globe.visible = needsInputModeSwitchKey
+  }
+
   override func viewDidLoad() {
     super.viewDidLoad()
     let view = KeyboardView(
       cases: CaseLibrary.load(bundle: Bundle(for: KeyboardViewController.self)),
-      showsGlobe: needsInputModeSwitchKey,
+      globe: globe,
       insert: { [weak self] text in self?.textDocumentProxy.insertText(text) },
       deleteBackward: { [weak self] in self?.textDocumentProxy.deleteBackward() },
       nextKeyboard: { [weak self] in self?.advanceToNextInputMode() }
@@ -25,16 +33,24 @@ final class KeyboardViewController: UIInputViewController {
       host.view.trailingAnchor.constraint(equalTo: self.view.trailingAnchor),
       host.view.topAnchor.constraint(equalTo: self.view.topAnchor),
       host.view.bottomAnchor.constraint(equalTo: self.view.bottomAnchor),
-      host.view.heightAnchor.constraint(equalToConstant: 280),
     ])
+    // Slightly below required, so it doesn't fight the system's own height constraint
+    let height = host.view.heightAnchor.constraint(equalToConstant: 280)
+    height.priority = UILayoutPriority(999)
+    height.isActive = true
     host.didMove(toParent: self)
     self.host = host
   }
 }
 
+/// Whether to show the globe key; updated by the controller during layout.
+final class GlobeState: ObservableObject {
+  @Published var visible = true
+}
+
 struct KeyboardView: View {
   let cases: [TestCase]
-  let showsGlobe: Bool
+  @ObservedObject var globe: GlobeState
   let insert: (String) -> Void
   let deleteBackward: () -> Void
   let nextKeyboard: () -> Void
@@ -87,7 +103,7 @@ struct KeyboardView: View {
       }
 
       HStack(spacing: 6) {
-        if showsGlobe {
+        if globe.visible {
           key(systemImage: "globe", label: "Next keyboard", action: nextKeyboard)
         }
         Text(lastInserted.map { "Inserted: \($0)" } ?? "Tap an input to type it")
