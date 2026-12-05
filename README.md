@@ -6,32 +6,45 @@
    <a href="/LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg?style=flat" /></a>
 </p>
 
-## Description
+# Beaverlist
 
+An iOS app for testing text fields by hand. It holds about 160 tricky inputs and gets them into the app you're testing in one tap: copy from the list, or type them with the Beaverlist keyboard.
 
-Built with SwiftUI, *Beaverlist* is a tool for performing data input manual testing of iOS apps. When tapping will only copy what is helpful to test, and you can create your own list by editing it [here](https://github.com/stavares843/beaverlist/blob/main/beaverlist/user_inputs.txt).
+## What's in it
 
-<img src="https://user-images.githubusercontent.com/29093946/226688656-1f9b5fa4-7101-4eff-ae7c-e55db8a7f003.png" width="301" height="576">
+| Group | Examples |
+|---|---|
+| Characters | tab, line break, em space, bell and escape characters, right-to-left override, leading and trailing spaces |
+| Languages | Arabic, Hebrew, Korean, Tamil, Chinese, Japanese, Greek, Russian |
+| Security | SQL injection, path traversal, script tags, unclosed HTML |
+| Formats | broken emails, phone numbers, dates, URLs, IP addresses, file names, JSON |
+| Numbers and length | numbers too big for 64 bits, separators, currency, 255+ character names and paths |
+| Unicode | 37 cases from [chars-testing](https://github.com/stavares843/chars-testing), with the expected result |
+| Markdown | 35 cases from [markdown-testing](https://github.com/stavares843/markdown-testing), with the expected result |
 
+Every input is stored with its real characters, so a tab is a tab and a right-to-left override is the actual U+202E. The list shows invisible characters (`⇥`, `↵`, `[U+202E]`) so you can see what you're about to paste, and copying never trims anything.
 
+## Two ways to use it
 
-## Prerequisites
+- **Copy.** Open Beaverlist, search or pick a group, tap an input, then paste it in the app you're testing.
+- **Keyboard.** Add the keyboard in Settings › General › Keyboard › Keyboards › Add New Keyboard › Beaverlist QA. In any text field, switch to it with the globe key and tap an input to type it directly. It doesn't need full access, so it can't send anything anywhere. iOS doesn't allow custom keyboards in password fields.
 
-- `git clone git@github.com:stavares843/beaverlist.git`
-- `cd beaverlist`
-- compile
-- Ready to use, now you can copy and paste various data inputs in other iOS apps for testing purposes :hammer:
+## Build
 
-## Usage
+The Xcode project is generated from `project.yml`:
 
-- Open the app that you want to test
-- Open *Beaverlist* app
-- Tap in any input and will automatically copy-paste the relevant input
-- Slide to the app you want to paste 
-- Done
+```
+brew install xcodegen
+xcodegen generate
+open Beaverlist.xcodeproj
+```
 
-https://user-images.githubusercontent.com/29093946/226730914-2edefcc7-3684-4a42-a206-d19194b55ef3.mov
+Run the `Beaverlist` scheme. It builds the app and the keyboard; `Cmd+U` runs the unit and UI tests.
 
-## Themes
+## Adding inputs
 
-https://user-images.githubusercontent.com/29093946/226753666-99150765-79b0-4525-a765-a9fd2c82704f.mov
+Add an object to `Cases/inputs.json` with `group`, `title` and `value`, and optionally `expect`. Use JSON escapes for special characters (`\t`, `\n`, `‮`). To refresh the Unicode and Markdown cases from their repos, run `scripts/sync-cases.sh`.
+
+## License
+
+MIT
