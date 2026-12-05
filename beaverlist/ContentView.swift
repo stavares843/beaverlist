@@ -76,7 +76,7 @@ struct ContentView: View {
     UIPasteboard.general.string = item.value
     UIImpactFeedbackGenerator(style: .light).impactOccurred()
     copied = item
-    DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+    DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
       if copied == item { copied = nil }
     }
   }
