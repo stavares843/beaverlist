@@ -1,0 +1,19 @@
+{
+  "name": "ios-input-test",
+  "version": "0.1.0",
+  "description": "Types tricky inputs (special characters, right-to-left text, emoji, invisible characters, injection strings, broken formats, long values) into an iOS app's text fields with a generated XCUITest, and reports crashes, rejected or mangled input and layout problems.",
+  "author": {
+    "name": "Sara Tavares",
+    "url": "https://github.com/stavares843"
+  },
+  "repository": "https://github.com/stavares843/beaverlist",
+  "license": "MIT",
+  "keywords": [
+    "ios",
+    "xcuitest",
+    "testing",
+    "qa",
+    "unicode",
+    "forms"
+  ]
+}

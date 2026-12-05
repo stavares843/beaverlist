@@ -1,0 +1,16 @@
+{
+  "name": "beaverlist",
+  "description": "iOS text input testing for Claude Code.",
+  "owner": {
+    "name": "Sara Tavares",
+    "url": "https://github.com/stavares843"
+  },
+  "plugins": [
+    {
+      "name": "ios-input-test",
+      "description": "Types tricky inputs (special characters, right-to-left text, emoji, invisible characters, injection strings, broken formats, long values) into an iOS app's text fields with a generated XCUITest, and reports crashes, rejected or mangled input and layout problems.",
+      "source": "./",
+      "category": "testing"
+    }
+  ]
+}
