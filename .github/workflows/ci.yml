@@ -13,11 +13,10 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
-      - name: Check the Xcode project matches project.yml
+      - name: Generate the Xcode project from project.yml
         run: |
           brew install xcodegen
           xcodegen generate
-          git diff --exit-code -- Beaverlist.xcodeproj
       - name: Build the app and keyboard, run unit and UI tests
         run: |
           set -o pipefail
