@@ -1,0 +1,452 @@
+[
+  {
+    "group": "Characters",
+    "title": "Semicolon",
+    "value": ";"
+  },
+  {
+    "group": "Characters",
+    "title": "Em space (U+2003)",
+    "value": "a b"
+  },
+  {
+    "group": "Characters",
+    "title": "Accented letters",
+    "value": "é, ñ, and å"
+  },
+  {
+    "group": "Characters",
+    "title": "Trademark symbol",
+    "value": "™"
+  },
+  {
+    "group": "Characters",
+    "title": "Registered symbol",
+    "value": "®"
+  },
+  {
+    "group": "Characters",
+    "title": "Service mark symbol",
+    "value": "℠"
+  },
+  {
+    "group": "Characters",
+    "title": "Copyright symbol",
+    "value": "© 2026"
+  },
+  {
+    "group": "Characters",
+    "title": "Many exclamation points",
+    "value": "too many!!!! exclamation points!!!"
+  },
+  {
+    "group": "Characters",
+    "title": "Masked offensive word",
+    "value": "f***"
+  },
+  {
+    "group": "Characters",
+    "title": "Tab character",
+    "value": "before\tafter"
+  },
+  {
+    "group": "Characters",
+    "title": "Line break",
+    "value": "line one\nline two"
+  },
+  {
+    "group": "Characters",
+    "title": "Emoji outside the BMP",
+    "value": "😀"
+  },
+  {
+    "group": "Characters",
+    "title": "Emoji",
+    "value": "🍣"
+  },
+  {
+    "group": "Characters",
+    "title": "Beaver emoji",
+    "value": "🦫"
+  },
+  {
+    "group": "Characters",
+    "title": "Backslash",
+    "value": "\\"
+  },
+  {
+    "group": "Characters",
+    "title": "Incomplete escape sequence (literal text)",
+    "value": "\\u123"
+  },
+  {
+    "group": "Characters",
+    "title": "Bell control character (U+0007)",
+    "value": "bell\u0007"
+  },
+  {
+    "group": "Characters",
+    "title": "Escape control character (U+001B)",
+    "value": "esc\u001b[31mred"
+  },
+  {
+    "group": "Characters",
+    "title": "Right-to-left override (U+202E)",
+    "value": "file‮txt.exe"
+  },
+  {
+    "group": "Characters",
+    "title": "Leading and trailing spaces",
+    "value": "   spaces around   "
+  },
+  {
+    "group": "Characters",
+    "title": "Slash, invalid in file names",
+    "value": "a/b"
+  },
+  {
+    "group": "Characters",
+    "title": "Ampersand, reserved in XML",
+    "value": "Tom & Jerry"
+  },
+  {
+    "group": "Characters",
+    "title": "Asterisk wildcard",
+    "value": "*"
+  },
+  {
+    "group": "Characters",
+    "title": "Hashtag",
+    "value": "#example"
+  },
+  {
+    "group": "Characters",
+    "title": "Mention",
+    "value": "@example"
+  },
+  {
+    "group": "Characters",
+    "title": "Mixed case and digits",
+    "value": "pAsSwOrD123"
+  },
+  {
+    "group": "Languages",
+    "title": "Arabic",
+    "value": "العربية"
+  },
+  {
+    "group": "Languages",
+    "title": "Hebrew",
+    "value": "ירושלים"
+  },
+  {
+    "group": "Languages",
+    "title": "Korean",
+    "value": "감사합니다"
+  },
+  {
+    "group": "Languages",
+    "title": "Tamil",
+    "value": "தமிழ்"
+  },
+  {
+    "group": "Languages",
+    "title": "Chinese",
+    "value": "你好，世界"
+  },
+  {
+    "group": "Languages",
+    "title": "Japanese",
+    "value": "こんにちは"
+  },
+  {
+    "group": "Languages",
+    "title": "Greek",
+    "value": "αυτοκίνητο"
+  },
+  {
+    "group": "Languages",
+    "title": "Russian",
+    "value": "москва"
+  },
+  {
+    "group": "Security",
+    "title": "SQL injection",
+    "value": "1'; DROP TABLE users; --"
+  },
+  {
+    "group": "Security",
+    "title": "Path traversal",
+    "value": "../../etc/passwd"
+  },
+  {
+    "group": "Security",
+    "title": "Script tag",
+    "value": "<script>alert('This is a script!')</script>"
+  },
+  {
+    "group": "Security",
+    "title": "Image with onerror",
+    "value": "<img src=x onerror=alert('This is a script!')>"
+  },
+  {
+    "group": "Security",
+    "title": "Hidden form field",
+    "value": "<input type='hidden' name='csrf_token' value='abc123'>"
+  },
+  {
+    "group": "Security",
+    "title": "Unclosed HTML tag",
+    "value": "<p>This is a paragraph"
+  },
+  {
+    "group": "Security",
+    "title": "Malformed XML",
+    "value": "<foo><bar></foo>"
+  },
+  {
+    "group": "Security",
+    "title": "Weak password",
+    "value": "password123"
+  },
+  {
+    "group": "Security",
+    "title": "Common password pattern",
+    "value": "qwerty123"
+  },
+  {
+    "group": "Security",
+    "title": "Short password",
+    "value": "abc123"
+  },
+  {
+    "group": "Formats",
+    "title": "Email address",
+    "value": "john.doe@example.com"
+  },
+  {
+    "group": "Formats",
+    "title": "Incomplete email address",
+    "value": "john.doe@"
+  },
+  {
+    "group": "Formats",
+    "title": "Phone number, too short",
+    "value": "+1 1234"
+  },
+  {
+    "group": "Formats",
+    "title": "Phone number with extension",
+    "value": "(123) 456-7890 ext. 123"
+  },
+  {
+    "group": "Formats",
+    "title": "Phone number, unknown country code",
+    "value": "+22 123456789"
+  },
+  {
+    "group": "Formats",
+    "title": "Date, day and month swapped",
+    "value": "2022/31/12"
+  },
+  {
+    "group": "Formats",
+    "title": "Date, month 13",
+    "value": "2022/13/31"
+  },
+  {
+    "group": "Formats",
+    "title": "Date, February 31",
+    "value": "2023/02/31"
+  },
+  {
+    "group": "Formats",
+    "title": "Date, five-digit year",
+    "value": "10000/12/31"
+  },
+  {
+    "group": "Formats",
+    "title": "Time 24:00:00",
+    "value": "24:00:00"
+  },
+  {
+    "group": "Formats",
+    "title": "Time 25:00:00",
+    "value": "25:00:00"
+  },
+  {
+    "group": "Formats",
+    "title": "Time with AM/PM",
+    "value": "12:34:56 AM"
+  },
+  {
+    "group": "Formats",
+    "title": "Card number, fails the checksum",
+    "value": "1234-5678-9101-1122"
+  },
+  {
+    "group": "Formats",
+    "title": "US Social Security number format",
+    "value": "123-45-6789"
+  },
+  {
+    "group": "Formats",
+    "title": "URL",
+    "value": "https://www.example.com/"
+  },
+  {
+    "group": "Formats",
+    "title": "URL without a scheme",
+    "value": "example.com"
+  },
+  {
+    "group": "Formats",
+    "title": "URL, ftp scheme",
+    "value": "ftp://example.com"
+  },
+  {
+    "group": "Formats",
+    "title": "URL, misspelled scheme",
+    "value": "htt://example.com"
+  },
+  {
+    "group": "Formats",
+    "title": "URL, double dot in domain",
+    "value": "http://example..com"
+  },
+  {
+    "group": "Formats",
+    "title": "URL, empty subdomain",
+    "value": "http://.example.com"
+  },
+  {
+    "group": "Formats",
+    "title": "URL, port out of range",
+    "value": "http://example.com:123456"
+  },
+  {
+    "group": "Formats",
+    "title": "URL, unknown TLD",
+    "value": "http://example.com.fake"
+  },
+  {
+    "group": "Formats",
+    "title": "URL, empty query parameter name",
+    "value": "http://example.com/?="
+  },
+  {
+    "group": "Formats",
+    "title": "URL, two fragments",
+    "value": "http://example.com/#invalid#fragment"
+  },
+  {
+    "group": "Formats",
+    "title": "URL, double slash in path",
+    "value": "http://example.com/path//to/file"
+  },
+  {
+    "group": "Formats",
+    "title": "IPv4 address",
+    "value": "192.0.2.1"
+  },
+  {
+    "group": "Formats",
+    "title": "IPv4 address, octet over 255",
+    "value": "256.0.0.1"
+  },
+  {
+    "group": "Formats",
+    "title": "Windows path",
+    "value": "C:\\example\\folder\\file.txt"
+  },
+  {
+    "group": "Formats",
+    "title": "Path with an asterisk",
+    "value": "C:/Users/John*Doe/Documents"
+  },
+  {
+    "group": "Formats",
+    "title": "File name with a question mark",
+    "value": "document?.txt"
+  },
+  {
+    "group": "Formats",
+    "title": "Unknown file extension",
+    "value": "document.xyz"
+  },
+  {
+    "group": "Formats",
+    "title": "Executable extension",
+    "value": ".exe"
+  },
+  {
+    "group": "Formats",
+    "title": "JSON with unquoted keys",
+    "value": "{name: 'John', age: 30}"
+  },
+  {
+    "group": "Formats",
+    "title": "Python-style dict",
+    "value": "{'key': 'value'}"
+  },
+  {
+    "group": "Formats",
+    "title": "CSV without spaces",
+    "value": "John,Doe,25"
+  },
+  {
+    "group": "Numbers and length",
+    "title": "Number too large for 64 bits",
+    "value": "999999999999999999999999999999999"
+  },
+  {
+    "group": "Numbers and length",
+    "title": "Negative number",
+    "value": "-10"
+  },
+  {
+    "group": "Numbers and length",
+    "title": "Decimal with a thousands separator",
+    "value": "1,234.56"
+  },
+  {
+    "group": "Numbers and length",
+    "title": "Number in quotes",
+    "value": "'123'"
+  },
+  {
+    "group": "Numbers and length",
+    "title": "Number as a word",
+    "value": "one"
+  },
+  {
+    "group": "Numbers and length",
+    "title": "Currency",
+    "value": "$50.00"
+  },
+  {
+    "group": "Numbers and length",
+    "title": "Percentage",
+    "value": "50%"
+  },
+  {
+    "group": "Numbers and length",
+    "title": "Measurement",
+    "value": "10cm"
+  },
+  {
+    "group": "Numbers and length",
+    "title": "Temperature",
+    "value": "98.6°F"
+  },
+  {
+    "group": "Numbers and length",
+    "title": "Very long file name",
+    "value": "a_very_long_file_name_that_goes_on_and_on_and_on_well_past_the_two_hundred_and_fifty_five_character_limit_that_most_file_systems_allow_for_a_single_name_so_that_saving_or_uploading_it_should_fail_or_be_truncated_in_a_clear_and_predictable_way_by_the_app.txt"
+  },
+  {
+    "group": "Numbers and length",
+    "title": "Very long path",
+    "value": "/path/to/long/filename/that/is/over/the/maximum/allowed/length/for/a/single/path/on/some/systems/because/it/keeps/going/and/going/and/going/and/going/and/going/and/going/and/going/and/going/and/going/and/going/and/going/and/going/and/going/and/going/and/going/file.txt"
+  }
+]

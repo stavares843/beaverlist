@@ -1,0 +1,224 @@
+[
+  {
+    "group": "scripts",
+    "title": "Korean (Hangul)",
+    "text": "안녕하세요",
+    "expect": "Five syllable blocks, each one character wide, no empty boxes."
+  },
+  {
+    "group": "scripts",
+    "title": "Japanese (Hiragana, Katakana, Kanji)",
+    "text": "こんにちは カタカナ 日本語",
+    "expect": "All three Japanese scripts render. Kanji should use a Japanese font, not a Chinese one, when the page language is ja."
+  },
+  {
+    "group": "scripts",
+    "title": "Chinese (Simplified and Traditional)",
+    "text": "你好 简体中文 / 繁體中文",
+    "expect": "Both sets render. Simplified and Traditional characters can need different fonts."
+  },
+  {
+    "group": "scripts",
+    "title": "Hindi (Devanagari)",
+    "text": "नमस्ते क्षत्रिय",
+    "expect": "Conjuncts join: क्ष is one shape and the vowel signs sit on the right letters. Broken shaping shows separate letters with visible virama marks (्)."
+  },
+  {
+    "group": "scripts",
+    "title": "Bengali",
+    "text": "নমস্কার",
+    "expect": "Conjuncts join (স্কা), with no visible hasanta (্)."
+  },
+  {
+    "group": "scripts",
+    "title": "Punjabi (Gurmukhi)",
+    "text": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ",
+    "expect": "ਸ੍ਰੀ renders as one cluster with the subjoined ra under ਸ."
+  },
+  {
+    "group": "scripts",
+    "title": "Tamil",
+    "text": "வணக்கம்",
+    "expect": "Vowel signs attach to the right consonants, with no dotted circles (◌)."
+  },
+  {
+    "group": "scripts",
+    "title": "Thai",
+    "text": "สวัสดีครับ",
+    "expect": "Vowel and tone marks stack above and below letters, without dotted circles. Thai has no spaces between words, so line breaks need dictionary-based word breaking."
+  },
+  {
+    "group": "scripts",
+    "title": "Lao",
+    "text": "ສະບາຍດີ",
+    "expect": "Marks stack correctly, no dotted circles."
+  },
+  {
+    "group": "scripts",
+    "title": "Khmer",
+    "text": "ជំរាបសួរ",
+    "expect": "Subscript consonants and vowel signs render in place, no dotted circles."
+  },
+  {
+    "group": "scripts",
+    "title": "Greek",
+    "text": "Γειά σου",
+    "expect": "Renders. Upper-casing it gives ΓΕΙΆ ΣΟΥ in CSS but should drop the accent in Greek (ΓΕΙΑ ΣΟΥ) when lang=el."
+  },
+  {
+    "group": "scripts",
+    "title": "Russian (Cyrillic)",
+    "text": "Привет",
+    "expect": "Renders with the same weight and size as Latin text."
+  },
+  {
+    "group": "scripts",
+    "title": "Armenian",
+    "text": "Բարև Ձեզ",
+    "expect": "Renders, including the և ligature."
+  },
+  {
+    "group": "scripts",
+    "title": "Georgian",
+    "text": "გამარჯობა",
+    "expect": "Renders. Georgian has upper-case Mtavruli letters since Unicode 11, so text-transform: uppercase can change it."
+  },
+  {
+    "group": "scripts",
+    "title": "Amharic and Tigrinya (Ge'ez)",
+    "text": "ሰላም / እንቋዕ ብደሓን መጻእኩም",
+    "expect": "Both render in the Ge'ez script."
+  },
+  {
+    "group": "scripts",
+    "title": "Mongolian (traditional script)",
+    "text": "ᠰᠠᠶᠢᠨ ᠪᠠᠶᠢᠨ᠎ᠠ ᠤᠤ",
+    "expect": "Letters join into words. Traditional Mongolian is written top to bottom; most apps show it sideways, which is acceptable if letters join. Mongolia also writes Mongolian in Cyrillic: Сайн байна уу."
+  },
+  {
+    "group": "scripts",
+    "title": "Vietnamese",
+    "text": "Xin chào, Tiếng Việt có dấu",
+    "expect": "Stacked diacritics (ế, ệ) render without overlapping and survive search and sorting."
+  },
+  {
+    "group": "rtl",
+    "title": "Arabic",
+    "text": "مرحبا بالعالم",
+    "expect": "Letters join and the text reads right to left, aligned right."
+  },
+  {
+    "group": "rtl",
+    "title": "Hebrew",
+    "text": "שלום עולם",
+    "expect": "Reads right to left, aligned right."
+  },
+  {
+    "group": "rtl",
+    "title": "RTL with numbers and Latin",
+    "text": "שלום 123 world!",
+    "expect": "The Hebrew word is on the right, then 123, then world! on the left, and the ! stays at the end of world. Use dir=\"auto\" on user text so the first strong character sets the direction."
+  },
+  {
+    "group": "rtl",
+    "title": "LTR sentence with an Arabic name",
+    "text": "Order from مطعم الأمير arrived",
+    "expect": "The sentence reads left to right with the Arabic name intact in the middle. Wrap user-provided names in <bdi> so they can't reorder the text around them."
+  },
+  {
+    "group": "rtl",
+    "title": "Arabic digits and Persian",
+    "text": "٠١٢٣٤٥٦٧٨٩ / ۱۲۳ / سلام",
+    "expect": "Arabic-Indic and Persian digits render. Number inputs and parsers either accept or clearly reject them."
+  },
+  {
+    "group": "emoji",
+    "title": "ZWJ family",
+    "text": "👨‍👩‍👧‍👦",
+    "expect": "One family glyph. In JavaScript \"length\" is 11, so counters and truncation that use length get it wrong."
+  },
+  {
+    "group": "emoji",
+    "title": "Skin tone and gender",
+    "text": "👋🏽 🧑🏿‍💻 🏃‍♀️",
+    "expect": "Three single glyphs, not a hand plus a colour square."
+  },
+  {
+    "group": "emoji",
+    "title": "Flags",
+    "text": "🇵🇹 🇧🇷 🇯🇵 🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+    "expect": "Four flags. Windows shows two letters instead of country flags; Scotland's flag uses tag characters and often shows as a black flag."
+  },
+  {
+    "group": "emoji",
+    "title": "Keycaps and variation selectors",
+    "text": "1️⃣ #️⃣ ❤️ ❤︎",
+    "expect": "A keycap 1, a keycap #, a colour heart and a text heart."
+  },
+  {
+    "group": "length",
+    "title": "Combining accents (normalization)",
+    "text": "é / é",
+    "expect": "They look the same, but the first is one code point (U+00E9) and the second is e plus U+0301. Search, compare and unique checks should normalize to NFC first, or the two won't match."
+  },
+  {
+    "group": "length",
+    "title": "Characters outside the BMP",
+    "text": "𝕳𝖊𝖑𝖑𝖔 𠜎𠜱 😀",
+    "expect": "Truncating or slicing by UTF-16 units can cut these in half and leave a broken character (�)."
+  },
+  {
+    "group": "length",
+    "title": "Truncate in the middle of an emoji",
+    "text": "Hi 👨‍👩‍👧‍👦 there",
+    "expect": "A limit of 4 or 5 characters must keep or drop the whole family, never part of it. Count grapheme clusters (Intl.Segmenter) instead of length."
+  },
+  {
+    "group": "length",
+    "title": "Stacked combining marks",
+    "text": "Z̷̢̛͖̈́a̸̛͈l̶̰̈g̵̣̓o̵̥͋",
+    "expect": "The marks stay within the line box and don't cover the text above or below. Set overflow: hidden or limit the line height where text is user-provided."
+  },
+  {
+    "group": "length",
+    "title": "Long word without spaces",
+    "text": "Donaudampfschifffahrtselektrizitätenhauptbetriebswerkbauunterbeamtengesellschaft",
+    "expect": "Wraps inside its container instead of overflowing. Use overflow-wrap: anywhere on user text."
+  },
+  {
+    "group": "length",
+    "title": "Case mapping",
+    "text": "straße → STRASSE / İstanbul → i̇stanbul / ǅ",
+    "expect": "Upper-casing ß gives SS, so the length changes. Lower-casing Turkish İ adds a combining dot unless the locale is tr. Case-insensitive compares should use case folding, not toLowerCase."
+  },
+  {
+    "group": "invisible",
+    "title": "Zero-width characters",
+    "text": "ad​min / ad‍min / ﻿admin",
+    "expect": "All three look like \"admin\". Usernames and other identifiers should reject or strip U+200B, U+200C, U+200D and U+FEFF."
+  },
+  {
+    "group": "invisible",
+    "title": "Right-to-left override (spoofed file name)",
+    "text": "invoice_‮fdp.exe",
+    "expect": "This shows as invoice_exe.pdf, but the file really ends in .exe. File names and identifiers should reject bidi controls U+202A to U+202E and U+2066 to U+2069."
+  },
+  {
+    "group": "invisible",
+    "title": "Look-alike letters (homoglyphs)",
+    "text": "pаypal.com / аpple / ѕcam",
+    "expect": "Each has Cyrillic letters (а, ѕ) that look Latin. Display names and domains in security-sensitive places should flag mixed scripts (Unicode UTS #39)."
+  },
+  {
+    "group": "invisible",
+    "title": "Spaces that aren't spaces",
+    "text": "no break / thin space / ideographic　space / soft­hyphen",
+    "expect": "Each looks like a normal space (or nothing, for the soft hyphen). Trimming, splitting and search should handle them, and identifiers should reject them."
+  },
+  {
+    "group": "invisible",
+    "title": "Control characters",
+    "text": "line separator / tab\there / null\u0000byte",
+    "expect": "U+2028 breaks some JSON-in-JavaScript code, and U+0000 is rejected by PostgreSQL text columns. Strip or reject control characters on input."
+  }
+]
