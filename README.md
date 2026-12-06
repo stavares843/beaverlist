@@ -10,10 +10,6 @@
 
 An iOS app for testing text fields by hand. It holds about 160 tricky inputs and gets them into the app you're testing in one tap: copy from the list, or type them with the Beaverlist keyboard.
 
-<p align="center">
-  <img width="300" alt="Beaverlist picks the Security group, copies the SQL injection input with a Copied toast, then searches for password" src="docs/beaverlist.gif"/>
-</p>
-
 ## What's in it
 
 | Group | Examples |
