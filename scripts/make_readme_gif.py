@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFont
 CASES = json.load(open(sys.argv[1]))
 OUT = sys.argv[2]
 S = 2                      # draw at 2x, downscale at the end
-W, H = 390, 844
+W, H = 390, 640
 BG = (242, 242, 247)
 ACCENT = (137, 37, 62)     # #89253e
 G1, G2 = (58, 97, 134), (137, 37, 62)
