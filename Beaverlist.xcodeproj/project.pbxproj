@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0785F77280C6F50E81AB746E /* ScreenshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D05CCA4D805E17B1A4B2F8F9 /* ScreenshotTests.swift */; };
 		0C8AC3E4763F4FA6DF924475 /* beaverlistTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8AF77BD207688D945F5FE9D /* beaverlistTests.swift */; };
 		101E2E14BB2B0F0FBB79505B /* TestCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0097D637CDC6F230BA0260E /* TestCase.swift */; };
 		1C334C4D1CFBA450B11BD7A1 /* BeaverlistInputTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EB54534B79EA842C41E149F /* BeaverlistInputTests.swift */; };
@@ -77,6 +78,7 @@
 		85AB12DD6D0498A2D791D598 /* BeaverlistTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = BeaverlistTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B150544B8535C24B61A3AFAC /* Beaverlist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Beaverlist.swift; sourceTree = "<group>"; };
 		D0097D637CDC6F230BA0260E /* TestCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestCase.swift; sourceTree = "<group>"; };
+		D05CCA4D805E17B1A4B2F8F9 /* ScreenshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotTests.swift; sourceTree = "<group>"; };
 		D7AC629CA26D0BD31FF018D6 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		D8AF77BD207688D945F5FE9D /* beaverlistTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = beaverlistTests.swift; sourceTree = "<group>"; };
 		EC05CB98654AD96617C4D6E5 /* BeaverlistUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeaverlistUITestsLaunchTests.swift; sourceTree = "<group>"; };
@@ -99,6 +101,7 @@
 				3EB54534B79EA842C41E149F /* BeaverlistInputTests.swift */,
 				FD3BFBCFDABE3CCA8D0EBB61 /* BeaverlistUITests.swift */,
 				EC05CB98654AD96617C4D6E5 /* BeaverlistUITestsLaunchTests.swift */,
+				D05CCA4D805E17B1A4B2F8F9 /* ScreenshotTests.swift */,
 			);
 			path = beaverlistUITests;
 			sourceTree = "<group>";
@@ -316,6 +319,7 @@
 				1C334C4D1CFBA450B11BD7A1 /* BeaverlistInputTests.swift in Sources */,
 				CC3D5D06F51513DD0B7824B6 /* BeaverlistUITests.swift in Sources */,
 				44338B8234279580044C8F3B /* BeaverlistUITestsLaunchTests.swift in Sources */,
+				0785F77280C6F50E81AB746E /* ScreenshotTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -25,5 +25,6 @@ jobs:
             -project Beaverlist.xcodeproj \
             -scheme Beaverlist \
             -destination "id=$DEVICE" \
+            -skip-testing:BeaverlistUITests/ScreenshotTests \
             CODE_SIGNING_ALLOWED=NO \
             | tail -80
