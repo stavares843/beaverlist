@@ -1,0 +1,79 @@
+name: Screenshots
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  screenshots:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Generate the Xcode project from project.yml
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Pick and boot an iPhone simulator
+        id: sim
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          d = json.load(sys.stdin)['devices']
+          phones = [x for r in sorted(d, reverse=True) if 'iOS' in r for x in d[r] if x['name'].startswith('iPhone')]
+          pick = next((x for x in phones if x['name'] == 'iPhone 16 Pro'), phones[0] if phones else None)
+          print(pick['udid'] if pick else '')
+          ")
+          if [ -z "$UDID" ]; then
+            echo "No available iPhone simulator found"
+            exit 1
+          fi
+          echo "Using simulator $UDID"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl ui "$UDID" appearance light
+          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+
+      - name: Run screenshot test
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project Beaverlist.xcodeproj \
+            -scheme Beaverlist \
+            -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.udid }}" \
+            -only-testing:BeaverlistUITests/ScreenshotTests \
+            -resultBundlePath Screenshots.xcresult \
+            CODE_SIGNING_ALLOWED=NO \
+            | tail -80
+
+      - name: Extract screenshots
+        if: always()
+        run: |
+          mkdir -p raw screenshots
+          if [ -d Screenshots.xcresult ]; then
+            xcrun xcresulttool export attachments --path Screenshots.xcresult --output-path raw || true
+          fi
+          if [ -f raw/manifest.json ]; then
+            python3 - <<'PY'
+          import json, os, re, shutil
+          for test in json.load(open("raw/manifest.json")):
+              for a in test.get("attachments", []):
+                  src = os.path.join("raw", a["exportedFileName"])
+                  name = a.get("suggestedHumanReadableName") or a["exportedFileName"]
+                  base, ext = os.path.splitext(name)
+                  base = re.sub(r"_\d+_[0-9A-Fa-f-]{36}$", "", base)
+                  shutil.copy(src, os.path.join("screenshots", base + (ext or ".png")))
+          PY
+          fi
+          ls -la screenshots
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screenshots
+          path: screenshots
