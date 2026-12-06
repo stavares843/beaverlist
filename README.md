@@ -40,6 +40,10 @@ This repo is also a Claude Code plugin that does the typing for you. It finds yo
 
 Then run `/ios-input-test` in your app's project, or `/ios-input-test SignUpView` for one screen.
 
+<p align="center">
+  <img width="720" alt="Example run of /ios-input-test sign-up on a sample app: Claude finds 3 text fields, writes BeaverlistInputTests.swift, runs 72 inputs on the simulator and reports a crash on an emoji-only name, a rejected apostrophe and an accepted right-to-left override, each with the file and line to fix" src="docs/ios-input-test.gif"/>
+</p>
+
 ## Build
 
 The Xcode project is generated from `project.yml`:
