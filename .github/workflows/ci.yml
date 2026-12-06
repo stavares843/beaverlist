@@ -9,6 +9,13 @@ permissions:
   contents: read
 
 jobs:
+  package:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build and test the BeaverlistCases package
+        run: swift test
+
   test:
     runs-on: macos-26
     steps:

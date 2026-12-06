@@ -29,6 +29,31 @@ Every input is stored with its real characters, so a tab is a tab and a right-to
 - **Copy.** Open Beaverlist, search or pick a group, tap an input, then paste it in the app you're testing.
 - **Keyboard.** Add the keyboard in Settings › General › Keyboard › Keyboards › Add New Keyboard › Beaverlist QA. In any text field, switch to it with the globe key and tap an input to type it directly. It doesn't need full access, so it can't send anything anywhere. iOS doesn't allow custom keyboards in password fields.
 
+## Swift package
+
+The inputs are also a Swift package, so your own XCUITests can type every one of them. In Xcode, add `https://github.com/stavares843/beaverlist` to your UI test target and import `BeaverlistCases`:
+
+```swift
+import BeaverlistCases
+import XCTest
+
+final class NameFieldTests: XCTestCase {
+  func testTheNameFieldTakesEveryTrickyInput() {
+    let app = XCUIApplication()
+    app.launch()
+    let field = app.textFields["name"]
+    for input in CaseLibrary.all where input.group == "Security" {
+      field.tap()
+      field.typeText(input.value)
+      XCTAssertTrue(app.state == .runningForeground, "crashed on \(input.title)")
+      field.clearText()
+    }
+  }
+}
+```
+
+`CaseLibrary.groups(in:)` lists the groups, `CaseLibrary.filter(_:query:group:)` searches them, and each case's `expect` says what a correct app should do with it, when known. `clearText()` is your own helper; XCUITest has none.
+
 ## Claude Code plugin
 
 This repo is also a Claude Code plugin that does the typing for you. It finds your iOS app's text fields, writes a temporary XCUITest that types each input into each field on the simulator, and reports crashes, alerts, input the app mangled or should have rejected, and layout problems, with screenshots.
