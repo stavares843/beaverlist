@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/29093946/226750819-82d48dc1-7e4f-4477-9d75-0636ac16059b.gif"/>
+  <img width="300" alt="Beaverlist picks the Security group, copies the SQL injection input with a Copied toast, then searches for password" src="docs/beaverlist.gif"/>
 </p>
 
 <p align="center">
@@ -55,6 +55,16 @@ Run the `Beaverlist` scheme. It builds the app and the keyboard; `Cmd+U` runs th
 ## Adding inputs
 
 Add an object to `Cases/inputs.json` with `group`, `title` and `value`, and optionally `expect`. Use JSON escapes for special characters (`\t`, `\n`, `‮`). To refresh the Unicode and Markdown cases from their repos, run `scripts/sync-cases.sh`.
+
+## Earlier version
+
+The first version of the app, from 2023:
+
+<p align="center">
+  <img width="300" alt="The first version of Beaverlist" src="https://user-images.githubusercontent.com/29093946/226750819-82d48dc1-7e4f-4477-9d75-0636ac16059b.gif"/>
+</p>
+
+The animation at the top is drawn by `scripts/make_readme_gif.py` from the app's layout, theme and `Cases/inputs.json`. Run it again after changing the inputs: `python3 scripts/make_readme_gif.py Cases/inputs.json docs/beaverlist.gif` (needs Pillow and fontTools, on macOS for the system fonts).
 
 ## License
 
