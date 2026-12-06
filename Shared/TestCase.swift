@@ -1,19 +1,19 @@
 import Foundation
 
 /// One input to paste into the app under test.
-struct TestCase: Identifiable, Hashable {
-  let id: String
-  let group: String
-  let title: String
+public struct TestCase: Identifiable, Hashable {
+  public let id: String
+  public let group: String
+  public let title: String
   /// The exact text to paste: real tabs, line breaks, control and invisible characters.
-  let value: String
+  public let value: String
   /// What a correct app should do with it, when known.
-  let expect: String?
+  public let expect: String?
 }
 
-enum CaseLibrary {
+public enum CaseLibrary {
   /// Groups in the order the app shows them.
-  static let groupOrder = [
+  public static let groupOrder = [
     "Characters", "Languages", "Security", "Formats", "Numbers and length",
     "Unicode: scripts", "Unicode: right to left", "Unicode: emoji", "Unicode: length and case",
     "Unicode: invisible and look-alike",
@@ -40,7 +40,7 @@ enum CaseLibrary {
   ]
 
   /// Loads every bundled case file. Files that are missing or unreadable are skipped.
-  static func load(bundle: Bundle = .main) -> [TestCase] {
+  public static func load(bundle: Bundle = .main) -> [TestCase] {
     let sources: [(file: String, groups: [String: String])] = [
       ("inputs", [:]),
       ("unicode", unicodeGroups),
@@ -69,7 +69,7 @@ enum CaseLibrary {
     return cases
   }
 
-  static func filter(_ cases: [TestCase], query: String, group: String?) -> [TestCase] {
+  public static func filter(_ cases: [TestCase], query: String, group: String?) -> [TestCase] {
     cases.filter { item in
       (group == nil || item.group == group)
         && (query.isEmpty
@@ -79,13 +79,13 @@ enum CaseLibrary {
     }
   }
 
-  static func groups(in cases: [TestCase]) -> [String] {
+  public static func groups(in cases: [TestCase]) -> [String] {
     let present = Set(cases.map(\.group))
     return groupOrder.filter(present.contains) + present.subtracting(groupOrder).sorted()
   }
 
   /// Shows invisible and control characters so the user can see what will be pasted.
-  static func visible(_ value: String) -> String {
+  public static func visible(_ value: String) -> String {
     var out = ""
     for scalar in value.unicodeScalars {
       switch scalar.value {
@@ -100,3 +100,10 @@ enum CaseLibrary {
     return out
   }
 }
+
+#if SWIFT_PACKAGE
+extension CaseLibrary {
+  /// Every case the package ships, in file order.
+  public static let all: [TestCase] = load(bundle: .module)
+}
+#endif
